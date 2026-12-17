@@ -1,0 +1,16 @@
+[Unit]
+Description=Content publisher platform worker
+After=network-online.target
+
+[Service]
+User=publisher
+WorkingDirectory=/srv/agent-content-publisher
+ExecStart=/srv/agent-content-publisher-private/venv/bin/python worker/runner.py --config /srv/agent-content-publisher-private/worker.json --live
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

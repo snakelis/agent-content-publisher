@@ -1,0 +1,16 @@
+[Unit]
+Description=Content publisher notification queue
+After=network-online.target
+
+[Service]
+User=publisher
+WorkingDirectory=/srv/agent-content-publisher/api
+ExecStart=/usr/bin/php artisan queue:work redis --queue=agent_content_publisher --tries=1 --timeout=900 --sleep=3
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

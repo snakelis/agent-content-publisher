@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-demo/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local
+src/.umi/
+src/.umi-production/

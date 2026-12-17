@@ -1,0 +1,34 @@
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本地环境与敏感配置
+.env
+.env.*
+!.env.example
+auth.json
+local-access.json
+worker.json
+*.bundle
+*.sql
+*.sql.gz
+*.key
+*.p12
+*.pfx
+*.pem
+
+# 仅供本机使用的部署覆盖文件
+/deploy/*.local.*
+/deploy/start-local-*.sh
+
+# Multica / 本地智能体运行时上下文
+.agent_context/
+.multica/
+
+# Python 执行器和本地验收脚本缓存
+__pycache__/
+*.pyc
+
+# 发布时由实际提交生成，供运行诊断读取
+REVISION

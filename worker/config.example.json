@@ -1,0 +1,7 @@
+{
+  "api_url": "https://publisher.example.invalid/api/v1/worker",
+  "token": "由后台运维单独签发的执行器凭据",
+  "runtime_dir": "/srv/agent-content-publisher-private/worker",
+  "allow_live": false,
+  "allow_local_http": false
+}

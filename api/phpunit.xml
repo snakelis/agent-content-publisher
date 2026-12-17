@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_CONFIG_CACHE" value="bootstrap/cache/config-testing.php"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_DATABASE" value="agent_content_publisher_test"/>
+        <env name="DB_URL" value=""/>
+        <env name="DB_PORT" value="3308"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- 框架默认策略测试隔离于本地业务偏好；用例仍可显式覆盖 config。 -->
+        <env name="FOUNDATION_USERNAME_LOGIN" value="false" force="true"/>
+        <env name="FOUNDATION_PASSWORD_MIN_LENGTH" value="12" force="true"/>
+        <env name="FOUNDATION_PASSWORD_MIXED_CASE" value="true" force="true"/>
+        <env name="FOUNDATION_PASSWORD_NUMBERS" value="true" force="true"/>
+        <env name="FOUNDATION_PASSWORD_SYMBOLS" value="true" force="true"/>
+    </php>
+</phpunit>
